@@ -54,7 +54,7 @@ p{text-wrap:pretty}
 .lezer{user-select:none;-webkit-user-select:none;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);padding:16px 16px 44px;opacity:0;visibility:hidden;transform:scale(.72);transition:opacity .7s,transform .9s cubic-bezier(.2,.9,.3,1),visibility .7s}
 #intro.lezen .lezer{opacity:1;visibility:visible;transform:none}
 #intro.lezen .kaft{opacity:0;pointer-events:none}
-.band{--h:min(78vh,58vw,700px);--h:min(78svh,58vw,700px);position:relative;width:calc(var(--h)*1.5);height:var(--h);perspective:2600px;filter:drop-shadow(0 40px 50px rgba(6,2,28,.6))}
+.band{--h:min(78vh,58vw,1100px);--h:min(78svh,58vw,1100px);position:relative;width:calc(var(--h)*1.5);height:var(--h);perspective:2600px;filter:drop-shadow(0 40px 50px rgba(6,2,28,.6))}
 .band::before{content:'';position:absolute;inset:-1.9% -1.4%;border-radius:16px;background:linear-gradient(90deg,#1c0f49,#2c1a69 30%,#170b3e 50%,#2c1a69 70%,#1c0f49);box-shadow:inset 0 0 0 2px #0c0528,inset 0 0 0 5px rgba(247,205,116,.55)}
 .band::after{content:'';position:absolute;inset:-.5% -.55% -.9%;border-radius:8px;background:repeating-linear-gradient(90deg,#e9cf9c 0 1px,#c9a66c 1px 3px);z-index:0}
 .blad{position:absolute;inset:0;z-index:1;display:flex;background-image:none!important}
@@ -105,7 +105,7 @@ p{text-wrap:pretty}
 .kant i{position:absolute;inset:0;background:#2a1030;opacity:0}
 /* verzamelde letters */
 .buit{display:flex;gap:clamp(8px,1.2vw,14px);align-items:center;z-index:4}
-.munt{width:clamp(38px,6.4vh,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--kop);font-size:clamp(21px,3.7vh,33px);line-height:1;color:transparent;background:rgba(20,10,60,.55);box-shadow:inset 0 0 0 2px rgba(247,205,116,.5)}
+.munt{width:clamp(38px,6.4vh,78px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--kop);font-size:clamp(21px,3.7vh,45px);line-height:1;color:transparent;background:rgba(20,10,60,.55);box-shadow:inset 0 0 0 2px rgba(247,205,116,.5)}
 .munt.vol,.vliegt{color:#5a2c08;background:radial-gradient(circle at 34% 28%,#fff4cf,#f7cd74 42%,#cf8d2c 82%,#a7661b);box-shadow:inset 0 0 0 2px #fff0b9,inset 0 0 0 5px rgba(150,86,20,.35),0 0 24px rgba(255,196,90,.75)}
 .munt.vol{animation:plop .5s cubic-bezier(.3,1.8,.5,1)}
 .munt svg{width:62%}
@@ -303,6 +303,19 @@ body.open .balk{transform:translate(-50%,0)}
 .balk button.on{background:var(--goud);color:var(--inkt)}.balk button.on svg{stroke:var(--inkt)}
 @media (max-width:560px){.balk{left:8px;right:8px;transform:translateY(140%);justify-content:space-between;padding:6px}body.open .balk{transform:none}.balk button{min-width:0;flex:1;font-size:13.5px;padding:6px 2px 5px}}
 
+/* ===== volledig scherm ===== */
+#vol{position:fixed;z-index:52;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:9px;padding:10px 16px 10px 12px;border-radius:999px;color:var(--ivoor);font-size:17px;line-height:1.1;background:rgba(22,11,62,.82);box-shadow:0 0 0 1.5px rgba(247,205,116,.75),0 0 26px rgba(255,200,100,.35);transition:opacity .5s,background .2s,visibility .5s}
+#vol[hidden]{display:none}
+#vol svg{width:26px;height:26px;fill:none;stroke:var(--goud);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vol:hover{background:rgba(70,40,130,.95)}
+#vol .in_,#vol.aan .uit{display:none}#vol.aan .in_{display:inline}
+#vol.aan{padding:10px;opacity:.55;box-shadow:0 0 0 1.5px rgba(247,205,116,.5)}#vol.aan:hover,#vol.aan:focus-visible{opacity:1}
+#vol.aan span,.lezen~#vol span,body.open #vol span{display:none}.lezen~#vol,body.open #vol{padding:10px}
+body.filmt #vol,body.omlaag #vol,body.lb-open #vol{opacity:0;visibility:hidden}
+@media (max-width:760px){#vol span{display:none}#vol{padding:9px}#vol svg{width:23px;height:23px}}
+
+@media (max-aspect-ratio:1/1){#vol,#vol.aan{top:auto;right:auto;left:12px;bottom:max(8px,env(safe-area-inset-bottom));padding:5px}#vol svg{width:22px;height:22px}body.open #vol{display:none}}
+
 /* ===== vensters ===== */
 .venster{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:10px;background:rgba(12,5,42,.84)}
 .venster.open{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -370,6 +383,7 @@ body.lb-open{overflow:hidden}
   </div>
   <button class="sla" id="sla">Vragen overslaan</button>
 </div>
+<button id="vol" hidden aria-label="Volledig scherm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="uit" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="in_" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span>Volledig scherm</span></button>
 <div id="vlucht" aria-hidden="true"><video id="film" muted playsinline preload="auto"></video><p>En zo begint ons sprookje…</p></div>
 <div id="flits" aria-hidden="true"></div>
 
@@ -1070,14 +1084,14 @@ async function laatste(d){
 }
 let onthuld=false;
 async function onthul(metFilm){
-  if(onthuld) return; onthuld=true; $$('.vang').forEach(q=>q.remove());
+  if(onthuld) return; onthuld=true; document.body.classList.add('filmt'); $$('.vang').forEach(q=>q.remove());
   const vl=$('#vlucht'),film=$('#film'); let ok=false; vuurZicht=false;
   if(metFilm&&!stil){ try{ if(!film.src){film.src=U.film;} film.currentTime=0; vl.classList.add('aan'); await Promise.race([film.play(),wacht(1800).then(()=>{throw 0})]); ok=true; }catch(e){ vl.classList.remove('aan'); } }
   $('#intro').classList.add('weg'); scrollTo(0,0);
   if(ok){ const FX=[0.5, 0.502, 0.507, 0.517, 0.53, 0.546, 0.563, 0.582, 0.604, 0.625, 0.644, 0.657, 0.664, 0.666],volg=()=>{ if(film.ended||!film.isConnected) return; const u=klem(film.currentTime/(film.duration||3.8),0,1)*(FX.length-1),i=Math.min(FX.length-2,u|0),fx=FX[i]+(FX[i+1]-FX[i])*(u-i),vw=innerWidth,W=Math.max(vw,innerHeight*16/9); if(W>vw+2) film.style.objectPosition=klem((vw*.5-fx*W)/(vw-W)*100,0,100)+'% 50%'; requestAnimationFrame(volg); }; volg(); flits(0,1100); await Promise.race([new Promise(r=>film.onended=r),wacht(9000)]); }
   document.title='Wij gaan naar Disneyland Parijs!'; opened=true; pas(); document.body.classList.remove('dicht'); document.body.classList.add('open');
   if(ok){ vl.classList.add('uit'); setTimeout(()=>vl.remove(),1300); } else { flitsEl.style.opacity=1; await wacht(120); flits(0,1000); }
-  sfx.goed(); salvo(18); setTimeout(()=>$('#intro').remove(),900);
+  document.body.classList.remove('filmt'); sfx.goed(); salvo(18); setTimeout(()=>$('#intro').remove(),900);
 }
 let slaT=0; $('#sla').onclick=e=>{ const k=e.currentTarget; if(!slaT){ k.textContent='Zeker weten? Tik nog een keer'; slaT=setTimeout(()=>{slaT=0;k.textContent='Vragen overslaan';},3500); return; } clearTimeout(slaT); k.disabled=true; zetMuziek(true); flits(1,350).then(()=>onthul(false)); };
 ['pointerup','touchend','click','keydown'].forEach(n=>document.addEventListener(n,()=>{ if(ac&&ac.state!=='running'&&!document.hidden) ac.resume().catch(()=>{}); },{passive:true}));
@@ -1096,6 +1110,14 @@ const naar=(id)=>$(id).scrollIntoView({behavior:stil?'auto':'smooth',block:'star
 $('#stay').onclick=()=>naar('#verblijf'); $('#mapbtn').onclick=()=>naar('#plattegrond'); $('#wand').onclick=()=>salvo(14); $('#music').onclick=()=>zetMuziek(!muziekAan);
 new IntersectionObserver(e=>{if(muziekAan&&ac) muziek.gain.setTargetAtTime(e[0].isIntersecting?.06:.5,ac.currentTime,.8);},{threshold:.55}).observe($('#videoBox'));
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume();});
+
+/* ---------- volledig scherm ---------- */
+{const k=$('#vol'),d=document,e=d.documentElement,vraag=e.requestFullscreen||e.webkitRequestFullscreen,stop=d.exitFullscreen||d.webkitExitFullscreen,nuVol=()=>d.fullscreenElement||d.webkitFullscreenElement;
+ if(vraag&&(d.fullscreenEnabled||d.webkitFullscreenEnabled)){ k.hidden=false;
+  k.onclick=()=>{ const p=nuVol()?stop.call(d):vraag.call(e); p&&p.catch&&p.catch(()=>{}); };
+  const bij=()=>{const v=!!nuVol();k.classList.toggle('aan',v);k.setAttribute('aria-pressed',v);k.setAttribute('aria-label',v?'Volledig scherm sluiten':'Volledig scherm');k.blur();setTimeout(pas,60);setTimeout(pas,450);};
+  ['fullscreenchange','webkitfullscreenchange'].forEach(n=>d.addEventListener(n,bij)); }
+ addEventListener('scroll',()=>d.body.classList.toggle('omlaag',scrollY>innerHeight*.5),{passive:true});}
 
 /* ---------- video ---------- */
 {const w=`https://www.youtube.com/watch?v=${YOUTUBE_ID}`;$('#ytLink').href=$('#poster').href=w;$('#posterImg').onerror=e=>e.target.remove();$('#posterImg').src=`https://img.youtube.com/vi/${YOUTUBE_ID}/maxresdefault.jpg`;
